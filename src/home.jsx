@@ -4,14 +4,15 @@ import {
   BookOpen, Users, Award, Heart, Sprout, ShieldCheck, 
   Landmark, User, Briefcase, ArrowRight, GraduationCap, 
   Coins, Milestone, Globe, Building2, ChevronLeft, ChevronRight,
-  Maximize2, X
+  Maximize2, X, Presentation,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Slide from './components/slides';
 import MediaSlidesPage from './components/mediaslide';
 
 const Home = () => {
   // Array pointing directly to assets in your public/ folder
+  const navigate = useNavigate();
   const slides = [
     { url: "/IMG-20260603-WA0000.jpg", alt: "At-Tasfiyah Community Outreach & Field Operations" },
     { url: "/IMG-20260603-WA0001.jpg", alt: "Educational Empowerment & Arabic Sciences Session" },
@@ -270,6 +271,18 @@ const Home = () => {
           </div>
         </div>
       </section>
+      <div className="py-12 flex justify-center items-center">
+  <button 
+    onClick={() => navigate('/media')}
+    className="group relative inline-flex items-center gap-3 px-8 py-4 bg-white text-slate-900 border border-stone-200 rounded-full font-bold shadow-lg hover:shadow-xl hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-1"
+  >
+    <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-900 flex items-center justify-center group-hover:bg-blue-900 group-hover:text-white transition-colors">
+      <Presentation size={16} />
+    </div>
+    <span className="uppercase tracking-widest text-xs">View Full Media Gallery</span>
+    <ArrowRight size={16} className="text-stone-400 group-hover:text-blue-600 transition-colors" />
+  </button>
+</div>
       <MediaSlidesPage/>
 
       {/* Action Framework Vectors */}

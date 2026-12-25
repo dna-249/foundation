@@ -5,12 +5,13 @@ import {
   BookMarked, School, Users, Network, Presentation,
   X, Layers, Trophy, Cpu
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import MediaSlidesPage from './mediaslide';
 
 const Academic = () => {
   const [activeTrack, setActiveTrack] = useState(0);
   const [showSlidePreview, setShowSlidePreview] = useState(false);
+  const navigate = useNavigate();
 
   // Directly mapping your provided asset arrays into strategic viewports
   const images = {
@@ -151,96 +152,95 @@ const Academic = () => {
           </div>
         </div>
       </section>
-            <MediaSlidesPage/>
-
-      {/* ========================================================================= */}
-      {/* INTERACTIVE TRACK MATRIX WITH COHORT IMAGES (WA0002, WA0003, WA0004)       */}
-      {/* ========================================================================= */}
-      <section className="py-20 bg-stone-100 border-y border-stone-200/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900">Integrated Curriculums</h2>
-            <p className="text-gray-500 text-sm sm:text-base mt-2">Core specializations executed within our primary tracks and civilization orientation hubs.</p>
-            <div className="h-1 w-14 bg-amber-500 mx-auto mt-4 rounded-full"></div>
-          </div>
-
-          {/* Tab Controller Container */}
-          <div className="flex flex-col lg:flex-row gap-8 items-stretch">
-            
-            {/* Left Column: Interactive Navigation */}
-            <div className="w-full lg:w-5/12 flex flex-col justify-start space-y-3">
-              {educationalTracks.map((track, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setActiveTrack(idx)}
-                  className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-center gap-4 group ${
-                    activeTrack === idx 
-                      ? 'bg-white shadow-md border-blue-600/40 ring-1 ring-blue-600/10' 
-                      : 'bg-stone-50/80 border-stone-200 hover:bg-white'
-                  }`}
-                >
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${
-                    activeTrack === idx ? 'bg-blue-900 text-white' : 'bg-white text-slate-700'
-                  }`}>
-                    {track.icon}
-                  </div>
-                  <div className="truncate">
-                    <h3 className={`text-sm sm:text-base font-bold transition-colors ${activeTrack === idx ? 'text-blue-950' : 'text-slate-800'}`}>
-                      {track.title}
-                    </h3>
-                    <p className="text-xs text-slate-400 truncate mt-0.5">{track.tagline}</p>
-                  </div>
-                </button>
-              ))}
+  
+{/* ========================================================================= */}
+{/* COURSES, PROGRAMS & ASSESSMENT SECTION                                   */}
+{/* ========================================================================= */}
+<section className="py-20 bg-stone-50 border-t border-stone-200">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6">
+    
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      {/* 1. Courses Section */}
+      <div className="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm">
+        <h3 className="text-lg font-bold text-blue-900 mb-6 flex items-center gap-2">
+          <BookOpen size={20} /> Core Curricula
+        </h3>
+        <div className="space-y-6">
+          {[
+            { title: "The Holy Qur'an", items: ["Recitation", "Memorization", "Revision", "Tajweed", "Qur'anic Sciences", "Tafseer"] },
+            { title: "Arabic Language", items: ["Reading", "Speaking", "Listening", "Writing", "Arabic Grammar", "Literature"] },
+            { title: "Islamic Studies", items: ["Tauheed (Oneness of Allah)", "Hadith (Prophetic Traditions)", "Fiqh (jurisprudence)"] },
+            { title: "Islamic Moral & Ethics", items: ["Serah (Biography of Prophet)", "Tahdheeb", "Azkar (supplication)"] }
+          ].map((course, i) => (
+            <div key={i}>
+              <h4 className="font-bold text-xs uppercase text-amber-700 tracking-wider mb-2">{course.title}</h4>
+              <ul className="grid grid-cols-2 gap-2">
+                {course.items.map((item, j) => (
+                  <li key={j} className="text-[11px] text-gray-600 bg-stone-50 px-2 py-1 rounded border border-stone-100">{item}</li>
+                ))}
+              </ul>
             </div>
-
-            {/* Right Column: Display Viewport Content Card */}
-            <div className="w-full lg:w-7/12">
-              <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[420px] h-full">
-                
-                <div className="p-6 sm:p-8 md:col-span-7 flex flex-col justify-between space-y-6">
-                  <div>
-                    <span className="text-[10px] font-bold tracking-widest text-blue-800 uppercase block mb-1">Academy Core Framework</span>
-                    <h3 className="text-lg sm:text-2xl font-bold text-slate-900 leading-tight">
-                      {educationalTracks[activeTrack].title}
-                    </h3>
-                    <div className="h-0.5 w-10 bg-amber-500 my-3"></div>
-                    
-                    <ul className="space-y-3 pt-2">
-                      {educationalTracks[activeTrack].items.map((item, i) => (
-                        <li key={i} className="text-xs sm:text-sm text-gray-600 leading-relaxed flex items-start gap-2.5">
-                          <span className="text-amber-500 font-bold shrink-0 mt-0.5">•</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="text-[11px] font-mono font-bold tracking-wider text-slate-400 uppercase pt-4 border-t border-stone-100">
-                    Academy Operational Blueprint Matrix Standard // Verified
-                  </div>
-                </div>
-
-                {/* Photo Viewer Viewport Panel */}
-                <div className="relative min-h-[240px] md:min-h-auto md:col-span-5 bg-stone-900 overflow-hidden">
-                  <img 
-                    key={activeTrack} // Key attribute forces clear re-render animations on transitions
-                    src={educationalTracks[activeTrack].image} 
-                    alt={educationalTracks[activeTrack].title}
-                    className="absolute inset-0 w-full h-full object-cover animate-fadeIn duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-white via-transparent to-transparent opacity-90 md:opacity-100"></div>
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-
+          ))}
         </div>
-      </section>
+      </div>
+
+      {/* 2. Available Programs Section */}
+      <div className="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm">
+        <h3 className="text-lg font-bold text-blue-900 mb-6 flex items-center gap-2">
+          <Layers size={20} /> Available Programs
+        </h3>
+        <div className="space-y-4 text-xs text-gray-600">
+          <p><strong>Part-Time Tahfeez & Islamiyyah:</strong> 5 days/week (Saturday to Wednesday).</p>
+          <p><strong>Full-Time Intensive Tahfeez:</strong> 6 days/week (Sat to Thur), 7:30am–6:30pm. Boarding students: 5am–10pm.</p>
+          <p><strong>Online Program:</strong> Subject to negotiation.</p>
+          <p><strong>Home Tuition & One-on-One:</strong> Subject to negotiation.</p>
+          <p><strong>Adult Male & Women Programs:</strong> Subject to negotiation.</p>
+        </div>
+      </div>
+
+      {/* 3. Student Assessment Framework Section */}
+      <div className="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm">
+        <h3 className="text-lg font-bold text-blue-900 mb-6 flex items-center gap-2">
+          <Trophy size={20} /> Assessment Framework
+        </h3>
+        <div className="space-y-3">
+          {[
+            { level: "1st", time: "Daily", by: "Class Teacher" },
+            { level: "2nd", time: "Weekly", by: "School Management" },
+            { level: "3rd", time: "Monthly", by: "Parent/Guardian" },
+            { level: "4th", time: "Termly", by: "External Supervisors" },
+            { level: "5th", time: "Annually", by: "Imams (Saudi Arabia)" }
+          ].map((level, i) => (
+            <div key={i} className="flex justify-between items-center text-xs border-b border-stone-100 pb-2">
+              <span className="font-bold text-slate-900">Level {level.level}</span>
+              <span className="text-gray-500">{level.time}</span>
+              <span className="font-medium text-blue-700">{level.by}</span>
+            </div>
+          ))}
+          <p className="text-[10px] text-stone-400 mt-4 italic">* Assessments are categorized by level and oversight authority.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+      <div className="py-12 flex justify-center items-center">
+  <button 
+    onClick={() => navigate('/academic/media')}
+    className="group relative inline-flex items-center gap-3 px-8 py-4 bg-white text-slate-900 border border-stone-200 rounded-full font-bold shadow-lg hover:shadow-xl hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-1"
+  >
+    <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-900 flex items-center justify-center group-hover:bg-blue-900 group-hover:text-white transition-colors">
+      <Presentation size={16} />
+    </div>
+    <span className="uppercase tracking-widest text-xs">View Full Media Gallery</span>
+    <ArrowRight size={16} className="text-stone-400 group-hover:text-blue-600 transition-colors" />
+  </button>
+</div>
         <MediaSlidesPage/>
+
+
+        
       {/* ========================================================================= */}
       {/* PUBLIC ENLIGHTENMENT EXTENSION SERVICE MODULE                            */}
       {/* ========================================================================= */}

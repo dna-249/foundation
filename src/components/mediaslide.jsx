@@ -46,16 +46,16 @@ const MediaSlidesPage = () => {
     const visibleSlides = getVisibleSlides();
 
     return (
-      <div className="w-screen h-screen bg-transparent overflow-hidden flex items-center justify-center">
+      <div className="w-screen h-[50vh] bg-transparent overflow-hidden flex items-center justify-center">
         {/* Transparent container with zero padding */}
-        <div className="flex items-center justify-center w-full h-full">
+        <div className="flex items-center justify-center w-full h-[200px]">
           {visibleSlides.map((slide, idx) => {
             const isCenter = slide.position === 'center';
             
             // Adjusted sizing for better mobile prominence
             const sizeClass = isCenter 
-              ? 'w-[50%] sm:w-[45%] h-[80vh]' 
-              : 'w-[20%] sm:w-[20%] h-[60vh] opacity-40';
+              ? 'w-[100%] h-[50vh] sm:w-[100%] h-[20vh]' 
+              : 'w-[100%] h-[50vh] sm:w-[100%] h-[20vh] opacity-40';
 
             return (
               <div 

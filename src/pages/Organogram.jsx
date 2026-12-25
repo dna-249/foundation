@@ -3,13 +3,13 @@ import { Landmark, Users, ShieldCheck, UserCheck } from 'lucide-react';
 
 const Organogram = () => {
   const trustees = [
-    "Sheikh Muhammad Tukur Abubakar JNI (Deputy Imam, Central Mosque Tilde)",
     "Salisu Ibrahim Zallaki (Foundation Director)",
     "Abdullahi Rabiu (Foundation Secretary)",
-    "Dr. Muslim Abubakar Tilde (RN, BNsc, PGDE, LMIH)",
-    "Hassan Bala Liman (B.Sc Computer Science)",
-    "Anas Abubakar Muhammad (B. Engr. PMP)",
-    "Yakubu Bala Liman (Trustee)"
+    "Sheikh Muhammad Tukur Abubakar S(Treasurer)",
+    "Anas Abubakar Muhammad (Administrator)",
+    "Hassan Bala Liman (Financial Secretary)",
+    "Dr. Muslim Abubakar Tilde (Auditor)",
+    "Yakubu Bala Liman (Assistant Treasurer II)",
   ];
 
   return (

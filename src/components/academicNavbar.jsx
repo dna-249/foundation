@@ -32,7 +32,7 @@ const AcademicNavbar = () => {
     { name: 'Home', path: '/' },
     { name: 'Payments', path: '/academic/payment' },
     { name: 'Results', path: 'https://attasfiyah-portal.vercel.app' },
-    { name: 'Receipts', path: 'https://attasfiyahfoundation.org/receipt/login' },
+    { name: 'Receipts', path: 'https://attasfiyahfoundation.org/receipt/receipts' },
     { name: 'Management', path: 'https://attasfiyah-portal.vercel.app/pin' },
   ];
 
